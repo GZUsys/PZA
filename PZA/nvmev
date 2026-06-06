@@ -1,0 +1,32 @@
+#!/bin/bash
+
+# 脚本名称: load_nvmev.sh
+# 功能: 卸载并重新加载 nvmev 模块，并设置参数
+
+# 1. 卸载 nvmev 模块
+echo "正在卸载 nvmev 模块..."
+sudo rmmod nvmev.ok
+cd ..
+cd nvmevirt
+
+# 检查是否卸载成功
+if [ $? -eq 0 ]; then
+    echo "nvmev 模块卸载成功！"
+else
+    echo "nvmev 模块卸载失败，请检查是否已加载。"
+    exit 1
+fi
+
+# 2. 重新加载 nvmev 模块，并设置参数
+echo "正在加载 nvmev 模块..."
+sudo insmod nvmev.ko memmap_start=4G memmap_size=143361M cpus=0,1
+
+# 检查是否加载成功
+if [ $? -eq 0 ]; then
+    echo "nvmev 模块加载成功！"
+else
+    echo "nvmev 模块加载失败，请检查参数和模块文件。"
+    exit 1
+fi
+
+echo "脚本执行完毕！"

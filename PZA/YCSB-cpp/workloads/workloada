@@ -1,0 +1,22 @@
+threadcount=128
+
+recordcount=20000000      # 加载 3千万条记录
+operationcount=40000000     # 执行 5千万次操作（纯读）
+# Key/Value 大小
+# fieldlength=1024          # Value 大小（1024 字节）
+# fieldcount=1              # 每条记录只有 1 个字段（即 Value 部分）
+# keylength=20              # Key 大小（20 字节）
+
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+
+readallfields=true
+
+readproportion=0.5     # 95% 读操作
+updateproportion=0.5     # 5% 更新操作
+insertproportion=0.0      # 0% 插入操作
+# readproportion=0.5
+# updateproportion=0.5
+# scanproportion=0
+# insertproportion=0
+
+requestdistribution=zipfian

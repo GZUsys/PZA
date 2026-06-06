@@ -1,0 +1,11 @@
+/home/yc/nvmevirt/main.o
+/home/yc/nvmevirt/pci.o
+/home/yc/nvmevirt/admin.o
+/home/yc/nvmevirt/io.o
+/home/yc/nvmevirt/dma.o
+/home/yc/nvmevirt/ssd.o
+/home/yc/nvmevirt/zns_ftl.o
+/home/yc/nvmevirt/zns_read_write.o
+/home/yc/nvmevirt/zns_mgmt_send.o
+/home/yc/nvmevirt/zns_mgmt_recv.o
+/home/yc/nvmevirt/channel_model.o

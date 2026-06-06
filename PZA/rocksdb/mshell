@@ -1,0 +1,41 @@
+#!/bin/bash
+
+# 设置 DEBUG_LEVEL 和 ROCKSDB_PLUGINS 环境变量，并编译 db_bench
+echo "Building db_bench..."
+DEBUG_LEVEL=0 ROCKSDB_PLUGINS=zenfs make -j32 db_bench install
+if [ $? -ne 0 ]; then
+    echo "Error: Failed to build db_bench."
+    exit 1
+fi
+
+# 进入 zenfs 插件的 util 目录并编译
+echo "Building zenfs plugin..."
+cd plugin/zenfs/util
+make
+if [ $? -ne 0 ]; then
+    echo "Error: Failed to build zenfs plugin."
+    exit 1
+fi
+
+# 进入上一级目录并创建 zenfs 文件系统
+echo "Creating zenfs file system..."
+cd ..
+./util/zenfs mkfs --zbd=nvme0n1 --aux-path=./log --force
+if [ $? -ne 0 ]; then
+    echo "Error: Failed to create zenfs file system."
+    exit 1
+fi
+
+# 返回根目录并执行 db_bench 基准测试
+echo "Running db_bench benchmark..."
+cd ../..
+./db_bench --fs_uri=zenfs://dev:nvme0n1 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction --num=104857 --value_size=1024 --seed=12345
+if [ $? -ne 0 ]; then
+    echo "Error: Failed to run db_bench benchmark."
+    exit 1
+fi
+
+echo "Benchmark completed successfully!"
+
+
+
